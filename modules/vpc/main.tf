@@ -161,12 +161,15 @@ resource "aws_route_table_association" "db_assoc" {
 # -----------------------------
 # Associate NAT to Route Tables
 # -----------------------------
+# Private DB Subnets → NAT #1 
 resource "aws_route" "private_app_rt" {
    route_table_id = aws_route_table.private_app_rt.id
    destination_cidr_block = "0.0.0.0/0"
 
    nat_gateway_id = aws_nat_gateway.nat[0].id
 }
+
+# Private DB Subnets → NAT #2 (Optional)
 
 resource "aws_route" "private_db_rt" {
    route_table_id =   aws_route_table.private_db_rt.id
